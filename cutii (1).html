@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday Yashii!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --kawaii-pink: #ff99cc;
+  --kawaii-hot: #ff69b4;
+  --kawaii-cream: #fff0e5;
+  --kawaii-lav: #e6ccff;
+  --kawaii-black: #19161e;
+}
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, var(--kawaii-pink) 0%, var(--kawaii-cream) 40%, var(--kawaii-lav) 100%);
+  min-height: 100vh; color: #333; position: relative;
+  margin:0; padding:0; overflow-x:hidden;
+}
+.bg-grid {
+  position:fixed; inset:0; pointer-events:none; opacity:0.14;
+  background: repeating-linear-gradient(90deg, #fff2 0, #fff2 1px, transparent 1px, transparent 50px);
+  z-index:3;
+}
+.kawaii-float {position:absolute; z-index:10; animation: floaty 7s infinite ease-in-out; opacity:0.7;}
+@keyframes floaty {0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+.page { width: 100vw; height: 100vh; position: absolute; top: 0; left: 0; display: none; justify-content: center; align-items: center; flex-direction: column; padding: 18px 0 24px 0; text-align: center;}
+.page.active { display: flex; }
+.card {
+  background: rgba(255,255,255,0.93); border-radius: 22px; box-shadow: 0 8px 32px rgba(255,191,216,0.11); padding: 23px 18px;
+  max-width: 94vw; border: 2.5px solid var(--kawaii-pink); position: relative;
+}
+.card .kawaii-sticker {position:absolute; top:-18px; right:-17px; width:64px;}
+h1 {font-family:'Pacifico',cursive;margin-bottom:14px;color:var(--kawaii-hot); font-size:2rem;}
+button.glow {
+  background: var(--kawaii-hot); color: white; padding: 12px 25px; border-radius: 43px; font-size: 1.08rem; border: none;
+  box-shadow: 0 0 13px var(--kawaii-pink), 0 0 4px var(--kawaii-cream); cursor:pointer; outline:none; margin:12px 0 6px 0;
+  transition:box-shadow 0.3s;
+}
+button.glow:focus-visible {outline:2px solid #aa59be;outline-offset:2px;}
+button.glow:hover {box-shadow: 0 0 21px var(--kawaii-pink), 0 0 37px var(--kawaii-hot);}
+.footer {margin-top:9px;}
+.envelope-ill {display:block; margin:0 auto; max-width:180px; transition:transform 0.4s;}
+.letter-fadein {animation:fadeInUp 0.41s;}
+@keyframes fadeInUp {from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
+.birthday-btns button {display:block;margin:12px auto;}
+.candle-img {position:absolute;width:34px;cursor:pointer;z-index:20;}
+.candle-pop {animation:popCand 0.32s;}
+@keyframes popCand {0%{transform:scale(1);}60%{transform:scale(1.29);}100%{transform:scale(0);}}
+#cakeImg {display:none;width:160px; margin-top:38px;}
+#cakeImg.animate {animation:cakeGlow 1s infinite alternate;}
+@keyframes cakeGlow {0%{box-shadow:0 0 19px var(--kawaii-pink);}100%{box-shadow:0 0 41px var(--kawaii-hot);}}
+.confetti {position:fixed; z-index:40; pointer-events:none;}
+.page6bg {position:fixed; inset:0; background: var(--kawaii-black); z-index:-1;}
+.page6-hearts {position:fixed; inset:0; pointer-events:none; z-index:2;}
+.heart6 {position:absolute;width:39px;height:39px;filter:drop-shadow(0 0 13px #ff69b4AA);animation:floaty 6s infinite alternate;opacity:0.5;}
+.final-card {
+  background: rgba(41,35,41,0.97); border: 2.5px solid var(--kawaii-pink); border-radius: 24px; padding: 22px 12px;
+  box-shadow: 0 8px 31px #ff99cc59; max-width: 96vw; color: #ffeaff; margin-top: 10px;
+}
+.final-card h1 { color:var(--kawaii-pink); margin-bottom:16px;}
+.final-card p {line-height:1.43;}
+.fade-in {animation:fadeInUp 0.45s;}
+</style>
+<script>
+function showPage(pn) {
+  for (let i = 1; i <= 6; i++)
+    document.getElementById('page'+i).classList.remove('active');
+  document.getElementById('page'+pn).classList.add('active');
+  // -- Fix: Cake page always shows candles/game --
+  if (pn === 5) {
+    candlesLeft = 10;
+    spawnCandles();
+    typeCandles("Collect all the candles to cut the cake...", document.getElementById('typingText'));
+    document.getElementById("cakeImg").style.display="none";
+    document.getElementById("cakeBtn").style.display="none";
+  }
+  if (pn === 6) spawnPage6Hearts();
+}
+function openEnvelope() {
+  document.getElementById('envelopeIll').style.transform='rotateX(180deg)';
+  setTimeout(()=>document.getElementById('envelopeBtn').style.display='inline-block',500);
+}
+let birthdayStep=0;
+function birthdayClickNext(btnId){
+  birthdayStep++;
+  if(birthdayStep===1) spawnBdayBtn("Click here to continue (my princess 👸🤭)");
+  else if(birthdayStep===2) spawnBdayBtn("Not here baka click here ❣️");
+  else if(birthdayStep===3) spawnBdayBtn("Oyee cutii pie click 💕",true);
+  else { showPage(5);}
+  document.getElementById(btnId).remove();
+}
+function spawnBdayBtn(text,centered){
+  let btn=document.createElement("button");
+  let id="bbtn"+birthdayStep;
+  btn.id=id; btn.className="glow fade-in";
+  btn.innerText=text;
+  btn.onclick=()=>birthdayClickNext(id);
+  if(centered) btn.style.margin="22px auto";
+  btn.style.position=centered?'unset':'absolute';
+  btn.style.left=centered?'':'calc(16vw + '+Math.random()*60+'vw)';
+  btn.style.top=centered?'':(39+Math.random()*22)+'vh';
+  document.getElementById("birthdayButtons").appendChild(btn);
+}
+let candlesLeft=10;
+function spawnCandles(){
+  document.getElementById("candlesContainer").innerHTML="";
+  for(let i=0;i<10;i++){
+    let x=Math.random()*80+7,y=Math.random()*70+17;
+    let c=document.createElement('img');
+    c.src="/storage/emulated/0/index.html/3bcc48e09f67ef9017ce7633e50c7454.jpg"; // Use your candle image file!
+    c.className="candle-img";
+    c.style.left=x+'vw'; c.style.top=y+'px';
+    c.onclick=function(){
+      c.classList.add('candle-pop');
+      setTimeout(()=>c.remove(),310);
+      candlesLeft--;
+      if(candlesLeft===0) setTimeout(candleGameWin,380);
+    };
+    document.getElementById("candlesContainer").appendChild(c);
+  }
+}
+function typeCandles(text,el){
+  el.textContent="";
+  let idx=0;
+  let typeInterval=setInterval(()=>{el.textContent+=text[idx]; idx++;
+    if(idx>=text.length)clearInterval(typeInterval);},38);
+}
+function candleGameWin(){
+  document.getElementById("typingText").textContent="Let’s go baka 🎉";
+  let cake=document.getElementById("cakeImg");
+  cake.style.display="block"; cake.classList.add("animate");
+  setTimeout(()=>document.getElementById("cakeBtn").style.display="inline-block",1800);
+}
+function cakeCut(){
+  try{let audio=new Audio("assets/birthday-song.mp3");audio.play();}catch(e){}
+  releaseConfetti();
+}
+function releaseConfetti() {
+  const colors = ["#ff99cc", "#ff69b4", "#fff0e5", "#e6ccff", "#fff", "#ffe5fa", "#bafff9", "#ffe2f5", "#a0ffd5", "#ffaecb"];
+  const shapeSVG = [
+    (size, color)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${color}" d="M12 22s-8-5-8-10a6 6 0 0 1 12 0 6 6 0 0 1 12 0c0 5-8 10-8 10z"/></svg>`, // Heart
+    (size, color)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24"><polygon fill="${color}" points="12,3 15,11 23,11 17,15 19,23 12,18 5,23 7,15 1,11 9,11"/></svg>`, // Star
+    null // Circle
+  ];
+
+  // Main confetti burst
+  for(let i=0;i<65;i++){
+    let conf = document.createElement('div');
+    let size = Math.random()*26+18;
+    let color = colors[Math.floor(Math.random()*colors.length)];
+    let type = Math.random();
+    let isHeart = type < 0.35;
+    let isStar = type >= 0.35 && type < 0.55;
+    conf.className = "confetti";
+    conf.style.position = "fixed";
+    conf.style.left = (window.innerWidth/2-size/2)+"px";
+    conf.style.top = (window.innerHeight-188)+"px";
+    conf.style.width = conf.style.height = size + "px";
+    conf.style.zIndex = "999";
+    conf.style.opacity = "1";
+    conf.style.pointerEvents = "none";
+    let rot = Math.random()*180-90;
+    if(isHeart){
+      conf.innerHTML = shapeSVG[0](size, color);
+    } else if(isStar){
+      conf.innerHTML = shapeSVG[1](size, color);
+    } else {
+      conf.style.background = "radial-gradient(circle at 40% 40%, "+color+" 77%, #fff 110%)";
+      conf.style.borderRadius = "50%";
+      conf.style.boxShadow = "0 0 8px "+color+", 0 0 32px "+color+"88";
+      conf.style.transform = `rotate(${rot}deg) scale(1.18)`;
+    }
+
+    let angle = Math.random()*Math.PI*2;
+    let velocity = Math.random()*25+17;
+    let gravity = 0.07+Math.random()*0.08;
+    let bounce = 0.42+Math.random()*0.22;
+    let swirl = Math.random()*30+10;
+    let x = window.innerWidth/2, y = window.innerHeight-188;
+    let frame=0, amplitude=Math.random()*27+19;
+    let maxRotate = Math.random()*13+13, fadeAt = 47+Math.random()*33;
+
+    document.body.appendChild(conf);
+
+    function step() {
+      frame++;
+      // Ultra swirl, bounce, plus arc
+      let px = x + Math.cos(angle)*velocity*frame + Math.sin(frame/7.7)*amplitude + Math.sin(frame/3.2)*swirl;
+      let py = y - Math.sin(angle)*velocity*frame + gravity*frame*frame;
+      conf.style.left = px+"px";
+      conf.style.top = py+"px";
+      conf.style.transform = `rotate(${frame*maxRotate}deg) scale(${isHeart?1.28:1.13})`;
+      if(py > window.innerHeight-45) {
+        py -= (py-window.innerHeight+57)*bounce;
+        conf.style.top = py+"px";
+        conf.style.opacity = (1-((frame-15)/fadeAt));
+      }
+      if(conf.style.opacity<0.03 || py>window.innerHeight+55 || px<-50 || px>window.innerWidth+50) conf.remove();
+      else requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Extra sparkle/disco layer for celebration
+  for(let i=0;i<44;i++){
+    let sparkle = document.createElement('div');
+    let size = Math.random()*18+10;
+    sparkle.className = "confetti";
+    sparkle.style.position = "fixed";
+    sparkle.style.left = (window.innerWidth/2-size/2)+"px";
+    sparkle.style.top = (window.innerHeight-170)+"px";
+    sparkle.style.width = sparkle.style.height = size + "px";
+    sparkle.style.zIndex = "998";
+    sparkle.style.background = "radial-gradient(circle at 45% 45%,#fff 90%,#fff0 110%)";
+    sparkle.style.opacity = "0.74";
+    sparkle.style.borderRadius = "50%";
+    sparkle.style.boxShadow = "0 0 8px #fff, 0 0 30px #fff4";
+    let angle = Math.random()*Math.PI*2;
+    let velocity = Math.random()*21+14;
+    let gravity = 0.13+Math.random()*0.05;
+    let swirl = Math.random()*33+8;
+    let x = window.innerWidth/2, y = window.innerHeight-170;
+    let frame=0, amp=Math.random()*10+11;
+    function sparkleStep(){
+      frame++;
+      let px = x + Math.cos(angle)*velocity*frame + Math.sin(frame/7.2)*amp + Math.sin(frame/5.5)*swirl;
+      let py = y - Math.sin(angle)*velocity*frame + gravity*frame*frame;
+      sparkle.style.left = px+"px";
+      sparkle.style.top = py+"px";
+      sparkle.style.opacity = 0.7 - frame/48;
+      if(sparkle.style.opacity<0.07 || py>window.innerHeight+45) sparkle.remove();
+      else requestAnimationFrame(sparkleStep);
+    }
+    requestAnimationFrame(sparkleStep);
+  }
+}
+function spawnPage6Hearts(){
+  let wrap=document.querySelector('.page6-hearts');
+  wrap.innerHTML="";
+  for(let i=0;i<15;i++){
+    let h=document.createElement('div');
+    h.className="heart6";
+    h.style.left=(5+Math.random()*90)+'vw';
+    h.style.top=(8+Math.random()*80)+'vh';
+    h.style.background="url('heart.png') no-repeat center/contain";
+    wrap.appendChild(h);
+  }
+}
+window.onload=function(){
+  // Floating hearts, clouds, stars
+  for(let i=0;i<8;i++){
+    let heart=document.createElement('div');
+    heart.className="kawaii-float";
+    heart.style.left=Math.random()*90+'vw';
+    heart.style.top=(8+Math.random()*80)+'vh';
+    heart.style.background="url('heart.png') no-repeat center/contain";
+    heart.style.width="33px"; heart.style.height="33px";
+    document.body.appendChild(heart);
+    let cloud=document.createElement('div');
+    cloud.className="kawaii-float";
+    cloud.style.left=Math.random()*90+'vw';
+    cloud.style.top=(8+Math.random()*80)+'vh';
+    cloud.style.background="url('cloud.png') no-repeat center/contain";
+    cloud.style.width="33px"; cloud.style.height="33px";
+    document.body.appendChild(cloud);
+    let star=document.createElement('div');
+    star.className="kawaii-float";
+    star.style.left=Math.random()*90+'vw';
+    star.style.top=(8+Math.random()*80)+'vh';
+    star.style.background="url('star.png') no-repeat center/contain";
+    star.style.width="24px"; star.style.height="24px";
+    document.body.appendChild(star);
+  }
+  document.body.appendChild(Object.assign(document.createElement('div'),{className:'bg-grid'}));
+};
+</script>
+</head>
+<body>
+<!-- FLOATING DECOR WILL SPAWN AUTOMATICALLY -->
+<div id="page1" class="page active">
+  <div class="card">
+    <img class="kawaii-sticker" src="/storage/emulated/0/index.html/gif_1.gif" alt="Kawaii Sticker">
+    <small style="font-weight:bold; letter-spacing:0.2px;">A NOTE FOR YOU 💗</small>
+    <h1>Hey Love! 💕</h1>
+    <p>I wanted to do something special for you,<br>so I made something special just for you…<br><small>Click below to see what it is! ✨</small></p>
+    <button class="glow" onclick="showPage(2)">Open My Heart ✨💖</button>
+    <div class="footer"><small>Made with love, only for you 💕</small></div>
+  </div>
+</div>
+<div id="page2" class="page">
+  <h1>A Love Letter 💌</h1>
+  <p>From my heart to yours</p>
+  <img id="envelopeIll" class="envelope-ill" src="/storage/emulated/0/index.html/023793000b3a6ee4dee69d57c3aed001.jpg" alt="Envelope" onclick="openEnvelope()">
+  <button id="envelopeBtn" class="glow" style="display:none;" onclick="showPage(3)">Special Delivery 💌</button>
+</div>
+<div id="page3" class="page">
+  <div class="card letter-fadein">
+    <h1>My Love Letter for You 💕</h1>
+    <p>My yashii, You are the light that brightens my darkest days and the warmth that fills my heart. Before you, I wandered alone, lost in silence and shadows. But you—your words, your laughter, your kindness—became my reason to hope, to smile, to love. Though miles separate us, your presence feels close, like the sun I never knew I needed. On your birthday, I want you to know: you are my world, my heart, my everything. Thank you for being my best friend and my greatest love. Forever yours, Moni</p>
+    <br>
+    <div>Now we are going to celebrate your birthday.</div>
+    <button class="glow" onclick="showPage(4)">click here to continue my cutie</button>
+  </div>
+</div>
+<div id="page4" class="page">
+  <h1>Happy Birthday Yashii 🥰</h1>
+  <div style="margin-bottom:8px;">Today is your birthday on November 18. I created this for you, my cutie pie!</div>
+  <div id="birthdayButtons" class="birthday-btns">
+    <button class="glow" id="bbtn0" onclick="birthdayClickNext('bbtn0')">Click here to continue (my cutie pie)</button>
+  </div>
+</div>
+<div id="page5" class="page">
+  <h2>Baka, you’re so far away from me, but don’t worry! We’re going to cut cake for you. Are you ready? 😋</h2>
+  <p id="typingText"></p>
+  <div id="candlesContainer" style="position:relative;width:99%;height:180px;"></div>
+  <img id="cakeImg" src="/storage/emulated/0/index.html/92b3a1494c562a3e53c42ef47349097a.jpg" alt="Cake" onclick="cakeCut()">
+  <button id="cakeBtn" class="glow" style=" {
+  display: none;
+  width: 100vw;        /* Takes almost the full width of the screen */
+  max-width: 600px;   /* Prevents it from being too huge on desktop */
+  margin-top: 26px;
+  border-radius: 18px;
+  box-shadow: 0 8px 36px #ff99cc88;"
+} 
+    onclick="showPage(6);spawnPage6Hearts();">Click here to continue my princess</button>
+</div>
+<div id="page6" class="page">
+  <div class="page6bg"></div>
+  <div class="page6-hearts"></div>
+  <div class="final-card fade-in">
+    <h1>For the girl who became my sun ☀️</h1>
+    <p>
+On this special day, the world celebrates the birth of someone extraordinarily precious — someone who became the sunlight in countless dark corners. Happy birthday, yashii! From the moment you entered my life, you didn’t just light up my days; you taught me what it truly means to care, to listen, and to feel understood. Even though we’re separated by miles, not a single distance feels real, because your words, your laughter, and your kindness reach me wherever I am. You’re not just a friend; you’re the compassionate soul whose warmth healed what I thought was beyond repair. You make every ordinary moment poetic simply by being there, and I’m endlessly grateful for every conversation we’ve shared—every talk about books, music, and dreams that made the nights feel less lonely. So today, I celebrate you—not only for the happiness you bring to my life, but for the beautiful way you touch the hearts of those around you. May this year gift you the same love, joy, and inspiration you’ve given me. You are, and always will be, the sun that makes everything bloom. Once again happiest birthday my cutie pie 🥳🥰😊
+    </p>
+  </div>
+</div>
+  <div id="page7" class="page" style="display:none;">
+  <!-- Paste all content from inside your <body> here: background, canvases, containers, etc. -->
+  <div class="background"></div>
+  <canvas id="starCanvas"></canvas>
+  <canvas id="petalsCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="hearts-container" id="heartsContainer"></div>
+  <div class="birthday-container">
+      <h1 class="birthday-text text-6xl">Happy Birthday, Ma'am</h1>
+      <p class="romantic-message">Every moment with you is a celebration, but today is especially magical...</p>
+      <button class="celebrate-button" id="celebrateBtn">Celebrate Our Love</button>
+      <button class="next-page-button" id="nextPageBtn">Next</button>
+  </div>
+</div>
+</body>
+</html>
